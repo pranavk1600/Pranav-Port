@@ -11,8 +11,8 @@ const CONTACT_ITEMS = [
 ];
 
 const SOCIALS = [
-  { icon: Github,   label: 'GitHub',   href: 'https://github.com/Pranav-Kondhalkar' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/pranav-kondhalkar' },
+  { icon: Github,   label: 'GitHub',   href: 'https://github.com/pranavk1600' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/pranav-kondhalkar1600' },
 ];
 
 export default function Contact() {

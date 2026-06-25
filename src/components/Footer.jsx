@@ -41,8 +41,8 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-2.5">
               {[
-                { icon: Github,   label: 'GitHub',   href: 'https://github.com/Pranav-Kondhalkar' },
-                { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/pranav-kondhalkar' },
+                { icon: Github,   label: 'GitHub',   href: 'https://github.com/pranavk1600' },
+                { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/pranav-kondhalkar1600' },
               ].map(({ icon: Icon, label, href }) => (
                 <motion.a
                   key={label}

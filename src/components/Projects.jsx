@@ -17,7 +17,7 @@ const PROJECTS = [
     tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Socket.io'],
     desc: 'Full-scale Restaurant ERP system with live QR ordering, Captain Panel, billing, table management, Kitchen KOT printing, subscription plans, and analytics.',
     gradient: 'from-blue to-cyan',
-    github: 'https://github.com/Pranav-Kondhalkar/mejwani-erp',
+    github: 'https://github.com/pranavk1600/mejwani-erp',
     demo: 'https://mejwani-erp.vercel.app',
   },
   {
@@ -28,7 +28,7 @@ const PROJECTS = [
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Razorpay', 'Cloudinary'],
     desc: 'E-Learning platform with authentication, course management, student & admin dashboards, Cloudinary media uploads, and Razorpay payment integration.',
     gradient: 'from-purple to-pink-500',
-    github: 'https://github.com/Pranav-Kondhalkar/teachnow',
+    github: 'https://github.com/pranavk1600/teachnow',
     demo: 'https://teachnow-platform.vercel.app',
   },
   {
@@ -39,7 +39,7 @@ const PROJECTS = [
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
     desc: 'Premium E-Commerce store for luxury watches with dynamic catalog, authentication, shopping cart, and complete order management system.',
     gradient: 'from-amber-500 to-orange-400',
-    github: 'https://github.com/Pranav-Kondhalkar/wristcrafter',
+    github: 'https://github.com/pranavk1600/wristcrafter',
     demo: 'https://wristcrafter-store.vercel.app',
   },
 ];

@@ -170,8 +170,10 @@ export default function Hero() {
             </button>
 
             <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+              href="/Pranav_Kondhalkar_Resume.pdf"
+              download="Pranav_Kondhalkar_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-secondary w-full sm:w-auto"
             >
               <Download className="w-4 h-4" />
@@ -182,8 +184,8 @@ export default function Hero() {
           {/* Social Icons */}
           <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 pt-1">
             {[
-              { icon: Github,   label: 'GitHub',   href: 'https://github.com/Pranav-Kondhalkar' },
-              { icon: Linkedin, label: 'LinkedIn',  href: 'https://linkedin.com/in/pranav-kondhalkar' },
+              { icon: Github,   label: 'GitHub',   href: 'https://github.com/pranavk1600' },
+              { icon: Linkedin, label: 'LinkedIn',  href: 'https://www.linkedin.com/in/pranav-kondhalkar1600' },
             ].map(({ icon: Icon, label, href }) => (
               <motion.a
                 key={label}
