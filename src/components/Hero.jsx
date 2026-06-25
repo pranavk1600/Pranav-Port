@@ -1,145 +1,221 @@
-import React from 'react';
-import { ArrowRight, ChevronDown, MessageSquare } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { ArrowRight, Download, ChevronDown, Sparkles } from 'lucide-react';
+import { Github, Linkedin } from './common/BrandIcons';
+import useTypingAnimation from '../hooks/useTypingAnimation';
+
+const TYPING_TEXTS = [
+  'MERN Stack Developer',
+  'React.js Specialist',
+  'Full-Stack Engineer',
+  'ERP Solutions Builder',
+  'API Architect',
+];
+
+const TECH_BADGES = [
+  { label: 'React',      color: '#61DAFB', bg: 'rgba(97,218,251,0.08)'  },
+  { label: 'Node.js',    color: '#68A063', bg: 'rgba(104,160,99,0.08)'  },
+  { label: 'MongoDB',    color: '#47A248', bg: 'rgba(71,162,72,0.08)'   },
+  { label: 'PostgreSQL', color: '#336791', bg: 'rgba(51,103,145,0.08)'  },
+  { label: 'Express',    color: '#94a3b8', bg: 'rgba(148,163,184,0.08)' },
+  { label: 'Prisma',     color: '#5a67d8', bg: 'rgba(90,103,216,0.08)' },
+  { label: 'Tailwind',   color: '#38BDF8', bg: 'rgba(56,189,248,0.08)' },
+  { label: 'Git',        color: '#F05032', bg: 'rgba(240,80,50,0.08)'   },
+];
+
+const FLOAT_DELAYS = [0, 0.8, 1.6, 2.4, 3.2, 0.4, 1.2, 2.0];
+
+const scrollTo = (id) => {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+};
+
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+const fadeUp = {
+  hidden:  { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
+};
 
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 15,
-      },
-    },
-  };
-
-  const handleScrollTo = (e, targetId) => {
-    e.preventDefault();
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      window.scrollTo({
-        top: targetElement.offsetTop - 80,
-        behavior: 'smooth',
-      });
-    }
-  };
+  const { display } = useTypingAnimation(TYPING_TEXTS);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center bg-app-bg bg-grid-mesh overflow-hidden pt-20 theme-transition"
+      className="relative min-h-screen flex items-center justify-center bg-canvas overflow-hidden"
     >
-      {/* Premium background mesh orbs */}
-      <div className="absolute top-1/6 left-1/12 w-80 h-80 rounded-full bg-brand-blue/8 dark:bg-brand-blue/10 blur-3xl animate-pulse-slow" />
-      <div className="absolute bottom-1/5 right-1/12 w-[450px] h-[450px] rounded-full bg-brand-purple/6 dark:bg-brand-purple/8 blur-3xl animate-float" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-cyan/4 dark:bg-brand-cyan/6 blur-3xl" />
+      {/* ── Background layers ── */}
+      <div className="absolute inset-0 bg-grid z-0" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="space-y-6"
-        >
-          {/* Status Badge */}
-          <motion.div 
-            variants={itemVariants} 
-            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-app-card border border-app-border text-xs sm:text-sm font-medium text-brand-blue dark:text-brand-cyan shadow-sm"
+      {/* Dark-mode radial gradient centre glow */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] glow-blue opacity-60 dark:opacity-100" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] glow-purple opacity-40 dark:opacity-70" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] glow-cyan opacity-30 dark:opacity-60" />
+      </div>
+
+      {/* Floating tech badges — scattered around viewport */}
+      {TECH_BADGES.map((badge, i) => {
+        const positions = [
+          { top: '18%', left: '7%' },   { top: '72%', left: '5%' },
+          { top: '30%', right: '6%' },  { top: '65%', right: '7%' },
+          { top: '10%', right: '20%' }, { top: '80%', right: '20%' },
+          { top: '15%', left: '22%' },  { top: '78%', left: '22%' },
+        ];
+        return (
+          <motion.div
+            key={badge.label}
+            className="absolute hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold select-none"
+            style={{
+              ...positions[i],
+              background: badge.bg,
+              border: `1px solid ${badge.color}25`,
+              color: badge.color,
+              backdropFilter: 'blur(8px)',
+              fontFamily: 'Manrope, sans-serif',
+            }}
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{
+              opacity: [0.6, 0.9, 0.6],
+              y: [0, -8, 0],
+              scale: 1,
+            }}
+            transition={{
+              opacity: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: FLOAT_DELAYS[i] },
+              y:       { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: FLOAT_DELAYS[i] },
+              scale:   { duration: 0.5, delay: 0.3 + FLOAT_DELAYS[i] * 0.1 },
+            }}
           >
-            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
-            <span className="text-app-fg/80 dark:text-brand-cyan">Available for Opportunities</span>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: badge.color }} />
+            {badge.label}
+          </motion.div>
+        );
+      })}
+
+      {/* ── Main content ── */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-28 pb-20">
+        <motion.div variants={stagger} initial="hidden" animate="visible" className="space-y-7">
+
+          {/* Availability badge */}
+          <motion.div variants={fadeUp} className="flex justify-center">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-glass border border-wire backdrop-blur-md text-xs font-semibold text-muted">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="text-content/80" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                Available for Opportunities
+              </span>
+              <Sparkles className="w-3.5 h-3.5 text-blue" />
+            </div>
           </motion.div>
 
-          {/* Title */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl sm:text-6xl md:text-7.5xl font-extrabold tracking-tight font-display text-app-fg leading-[1.1]"
-          >
-            Hi, I'm{' '}
-            <span className="bg-gradient-to-r from-brand-blue via-brand-purple to-brand-pink bg-clip-text text-transparent">
-              Pranav Kondhalkar
-            </span>
-          </motion.h1>
+          {/* Hero heading */}
+          <motion.div variants={fadeUp} className="space-y-3">
+            <h1
+              className="font-display font-extrabold tracking-tight leading-none"
+              style={{ fontSize: 'clamp(2.75rem, 8vw, 5.5rem)' }}
+            >
+              <span className="text-content">Hi, I'm </span>
+              <span className="gradient-text">Pranav Kondhalkar</span>
+            </h1>
+          </motion.div>
 
-          {/* Subtitle */}
-          <motion.h2
-            variants={itemVariants}
-            className="text-xl sm:text-2xl md:text-3xl font-bold text-app-fg/90 max-w-3xl mx-auto font-display tracking-tight"
-          >
-            Software Developer | MERN Stack Developer
-          </motion.h2>
+          {/* Typing animation row */}
+          <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 h-10">
+            <span className="text-lg sm:text-xl font-semibold text-muted" style={{ fontFamily: 'Manrope, sans-serif' }}>
+              I'm a
+            </span>
+            <span
+              className="text-lg sm:text-xl font-bold text-content border-r-2 border-blue pr-1"
+              style={{ minWidth: '260px', textAlign: 'left', fontFamily: 'Space Grotesk, sans-serif' }}
+            >
+              {display}
+            </span>
+          </motion.div>
 
           {/* Tagline */}
           <motion.p
-            variants={itemVariants}
-            className="text-base sm:text-lg text-app-muted max-w-2xl mx-auto leading-relaxed"
+            variants={fadeUp}
+            className="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed"
           >
             Building scalable and modern web applications with clean code and great user experiences.
+            Passionate about solving real-world problems through technology.
           </motion.p>
 
           {/* Location */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm font-medium text-app-muted/90 flex items-center justify-center gap-1.5"
-          >
-            <span>📍</span> Pune, Maharashtra, India
+          <motion.p variants={fadeUp} className="text-sm text-subtle flex items-center justify-center gap-1.5" style={{ fontFamily: 'Manrope, sans-serif' }}>
+            <span>📍</span>
+            <span>Pune, Maharashtra, India</span>
           </motion.p>
 
-          {/* Action Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
-          >
-            <a
-              href="#projects"
-              onClick={(e) => handleScrollTo(e, 'projects')}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-app-fg text-app-bg hover:opacity-90 font-medium transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+          {/* CTA Buttons */}
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <button
+              onClick={() => scrollTo('projects')}
+              className="btn-primary w-full sm:w-auto"
             >
-              <span>View Projects</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </a>
+              View Projects
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={() => scrollTo('contact')}
+              className="btn-secondary w-full sm:w-auto"
+            >
+              Get In Touch
+            </button>
 
             <a
-              href="#contact"
-              onClick={(e) => handleScrollTo(e, 'contact')}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-app-card border border-app-border hover:bg-slate-100/50 dark:hover:bg-slate-800/40 text-app-fg font-medium transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className="btn-secondary w-full sm:w-auto"
             >
-              <span>Get in Touch</span>
-              <MessageSquare className="w-4 h-4 ml-2" />
+              <Download className="w-4 h-4" />
+              Resume
             </a>
+          </motion.div>
+
+          {/* Social Icons */}
+          <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 pt-1">
+            {[
+              { icon: Github,   label: 'GitHub',   href: 'https://github.com/Pranav-Kondhalkar' },
+              { icon: Linkedin, label: 'LinkedIn',  href: 'https://linkedin.com/in/pranav-kondhalkar' },
+            ].map(({ icon: Icon, label, href }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                whileHover={{ scale: 1.12, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center bg-glass border border-wire text-muted hover:text-content hover:border-blue/30 backdrop-blur-md transition-colors shadow-sm"
+              >
+                <Icon className="w-4.5 h-4.5" />
+              </motion.a>
+            ))}
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Bouncing Scroll Indicator */}
+      {/* Scroll indicator */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center cursor-pointer"
-        onClick={(e) => handleScrollTo(e, 'about')}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 cursor-pointer"
+        onClick={() => scrollTo('about')}
       >
-        <span className="text-[10px] uppercase tracking-widest text-app-muted/80 mb-1.5 font-bold">
-          Scroll Down
-        </span>
+        <span className="text-[10px] uppercase tracking-[0.18em] text-subtle font-bold" style={{ fontFamily: 'Manrope, sans-serif' }}>Scroll</span>
         <motion.div
           animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
+          transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut' }}
         >
-          <ChevronDown className="w-4 h-4 text-app-muted" />
+          <ChevronDown className="w-4 h-4 text-subtle" />
         </motion.div>
       </motion.div>
     </section>

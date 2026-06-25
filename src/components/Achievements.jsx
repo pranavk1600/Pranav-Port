@@ -1,86 +1,102 @@
 import React from 'react';
-import { Trophy, Award, FileCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Trophy, Award, FileCheck } from 'lucide-react';
+import SectionHeader from './common/SectionHeader';
 
-const achievementsList = [
+const ACHIEVEMENTS = [
   {
-    title: 'Runner-up',
-    subtitle: 'Web Development Competition 2025',
-    desc: 'Awarded runner-up in a state-level web development competition focusing on speed, design aesthetics, and structured code.',
+    badge: '🥈 Runner-up',
+    title: 'Web Dev Competition 2025',
+    desc: 'State-level competition focusing on speed, design aesthetics, and structured code architecture.',
     icon: Trophy,
     gradient: 'from-amber-400 to-yellow-500',
-    iconBg: 'bg-amber-50 dark:bg-amber-500/10 text-amber-500',
+    glow: 'rgba(251,191,36,0.15)',
+    tag: 'Tech Achievement',
+    tagColor: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
   },
   {
-    title: 'Runner-up',
-    subtitle: 'Maharashtra Kesari Wrestling Level 2',
-    desc: 'Achieved runner-up standing in Maharashtra Kesari Wrestling Level 2, reflecting discipline, stamina, and dedication.',
+    badge: '🥈 Runner-up',
+    title: 'Maharashtra Kesari Wrestling L2',
+    desc: 'Demonstrated discipline, physical endurance, and mental resilience at a competitive state level.',
     icon: Award,
-    gradient: 'from-red-500 to-orange-500',
-    iconBg: 'bg-red-50 dark:bg-red-500/10 text-red-500',
+    gradient: 'from-red-500 to-orange-400',
+    glow: 'rgba(239,68,68,0.12)',
+    tag: 'Sports Achievement',
+    tagColor: 'text-red-500 bg-red-500/10 border-red-500/20',
   },
   {
-    title: 'Completed',
-    subtitle: '6-Month ERP Internship',
-    desc: 'Successfully finished a comprehensive hands-on Software Developer internship at Velopce Tech, shipping production ERP software.',
+    badge: '✅ Completed',
+    title: '6-Month ERP Internship',
+    desc: 'Shipped production-grade ERP software at Velopce Tech across the full development lifecycle.',
     icon: FileCheck,
-    gradient: 'from-brand-blue to-brand-cyan',
-    iconBg: 'bg-blue-50 dark:bg-brand-blue/10 text-brand-blue dark:text-brand-cyan',
+    gradient: 'from-blue to-cyan',
+    glow: 'rgba(59,130,246,0.12)',
+    tag: 'Professional',
+    tagColor: 'text-blue bg-blue/10 border-blue/20',
   },
 ];
 
 export default function Achievements() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-  };
-  const cardVariants = {
-    hidden: { opacity: 0, y: 25 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
-
   return (
-    <section id="achievements" className="py-24 bg-app-bg theme-transition">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-sm font-semibold tracking-wider uppercase text-brand-blue dark:text-brand-cyan">Milestones</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-app-fg font-display mt-2">Achievements & Recognition</h2>
-          <div className="mt-4 h-1 w-12 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto rounded-full" />
-        </div>
+    <section id="achievements" className="py-28 bg-canvas relative overflow-hidden">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] glow-blue opacity-10 dark:opacity-15 pointer-events-none" />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-        >
-          {achievementsList.map((ach, idx) => {
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          label="Milestones"
+          title="Achievements & Recognition"
+          subtitle="Key milestones that reflect technical excellence, continuous learning, and disciplined commitment."
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {ACHIEVEMENTS.map((ach, i) => {
             const Icon = ach.icon;
             return (
               <motion.div
-                key={idx}
-                variants={cardVariants}
-                className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.65, delay: i * 0.12, ease: [0.16,1,0.3,1] }}
+                className="glass-card p-6 sm:p-7 flex flex-col relative overflow-hidden"
               >
-                <div className={`absolute top-0 right-0 w-24 h-24 rounded-full bg-gradient-to-br ${ach.gradient} opacity-5 blur-2xl`} />
+                {/* Background glow */}
+                <div
+                  className="absolute -top-8 -right-8 w-32 h-32 rounded-full blur-2xl pointer-events-none"
+                  style={{ background: ach.glow }}
+                />
 
-                <div>
-                  <div className={`w-12 h-12 rounded-xl ${ach.iconBg} flex items-center justify-center mb-6 shadow-sm theme-transition`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-app-muted">{ach.title}</span>
-                  <h3 className="text-lg font-bold text-app-fg font-display mt-2">{ach.subtitle}</h3>
-                  <p className="text-sm text-app-muted leading-relaxed mt-2">{ach.desc}</p>
+                {/* Icon */}
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${ach.gradient} flex items-center justify-center text-white shadow-lg mb-5`}>
+                  <Icon className="w-6 h-6" />
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-app-border">
-                  <span className="text-xs font-semibold text-brand-blue dark:text-brand-cyan">Verified Award</span>
+                {/* Badge */}
+                <span
+                  className={`inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full text-[10px] font-bold border ${ach.tagColor} mb-3`}
+                  style={{ fontFamily: 'Manrope,sans-serif' }}
+                >
+                  {ach.tag}
+                </span>
+
+                {/* Text */}
+                <p className="text-sm font-bold text-muted mb-1" style={{ fontFamily: 'Manrope,sans-serif' }}>
+                  {ach.badge}
+                </p>
+                <h3 className="font-display font-bold text-xl text-content mb-3 leading-tight">
+                  {ach.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed flex-1">{ach.desc}</p>
+
+                <div className="mt-5 pt-4 border-t border-wire">
+                  <span className="text-xs font-bold text-blue" style={{ fontFamily: 'Manrope,sans-serif' }}>
+                    Verified Achievement ✓
+                  </span>
                 </div>
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

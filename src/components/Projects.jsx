@@ -1,125 +1,163 @@
-import React from 'react';
-import { ExternalLink, Layers } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ExternalLink, Star } from 'lucide-react';
 import { Github } from './common/BrandIcons';
-import { motion } from 'framer-motion';
+import SectionHeader from './common/SectionHeader';
 
-import mejwaniErpImage from '../assets/mejwani_erp.png';
-import teachnowImage from '../assets/teachnow.png';
+import mejwaniErpImage  from '../assets/mejwani_erp.png';
+import teachnowImage    from '../assets/teachnow.png';
 import wristcrafterImage from '../assets/wristcrafter.png';
 
-const projectsList = [
+const PROJECTS = [
   {
     name: 'Mejwani ERP',
     image: mejwaniErpImage,
+    status: 'Production',
+    statusColor: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
     tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Socket.io'],
-    desc: 'A full-scale Restaurant ERP system featuring live QR ordering, Captain Panel, billing operations, table management, Kitchen KOT printing, subscription plans, and analytics reports.',
+    desc: 'Full-scale Restaurant ERP system with live QR ordering, Captain Panel, billing, table management, Kitchen KOT printing, subscription plans, and analytics.',
+    gradient: 'from-blue to-cyan',
     github: 'https://github.com/Pranav-Kondhalkar/mejwani-erp',
     demo: 'https://mejwani-erp.vercel.app',
   },
   {
     name: 'TeachNow',
     image: teachnowImage,
+    status: 'Live',
+    statusColor: 'text-blue bg-blue/10 border-blue/20',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Razorpay', 'Cloudinary'],
-    desc: 'An interactive E-Learning platform featuring secure authentication, course management, student/admin dashboards, Cloudinary media uploads, and integrated Razorpay payments.',
+    desc: 'E-Learning platform with authentication, course management, student & admin dashboards, Cloudinary media uploads, and Razorpay payment integration.',
+    gradient: 'from-purple to-pink-500',
     github: 'https://github.com/Pranav-Kondhalkar/teachnow',
     demo: 'https://teachnow-platform.vercel.app',
   },
   {
     name: 'WristCrafter',
     image: wristcrafterImage,
+    status: 'Completed',
+    statusColor: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
-    desc: 'A premium E-Commerce web application for luxury watches with dynamic catalog management, authentication, shopping cart, checkout, and order history tracking.',
+    desc: 'Premium E-Commerce store for luxury watches with dynamic catalog, authentication, shopping cart, and complete order management system.',
+    gradient: 'from-amber-500 to-orange-400',
     github: 'https://github.com/Pranav-Kondhalkar/wristcrafter',
     demo: 'https://wristcrafter-store.vercel.app',
   },
 ];
 
-export default function Projects() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+/* 3D tilt card */
+function TiltCard({ children }) {
+  const ref = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 200, damping: 20 });
+  const sy = useSpring(y, { stiffness: 200, damping: 20 });
+  const rotateX = useTransform(sy, [-80, 80], [6, -6]);
+  const rotateY = useTransform(sx, [-80, 80], [-6, 6]);
+
+  const handleMove = (e) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    x.set(e.clientX - rect.left - rect.width / 2);
+    y.set(e.clientY - rect.top  - rect.height / 2);
   };
-  const cardVariants = {
-    hidden: { opacity: 0, y: 35 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
-  };
+  const handleLeave = () => { x.set(0); y.set(0); };
 
   return (
-    <section id="projects" className="py-24 bg-slate-50/80 dark:bg-[#090d16] bg-grid-mesh theme-transition">
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="py-28 bg-surface relative overflow-hidden">
+      <div className="absolute top-20 right-0 w-[500px] h-[500px] glow-purple opacity-15 dark:opacity-20 pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-sm font-semibold tracking-wider uppercase text-brand-blue dark:text-brand-cyan">Portfolio</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-app-fg font-display mt-2">Featured Projects</h2>
-          <div className="mt-4 h-1 w-12 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto rounded-full" />
-        </div>
+        <SectionHeader
+          label="Portfolio"
+          title="Featured Projects"
+          subtitle="Production-grade applications built with modern stacks, solving real business problems."
+        />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {projectsList.map((project, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {PROJECTS.map((p, i) => (
             <motion.div
-              key={idx}
-              variants={cardVariants}
-              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between"
+              key={p.name}
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, delay: i * 0.1, ease: [0.16,1,0.3,1] }}
             >
-              {/* Image */}
-              <div className="relative group overflow-hidden aspect-video bg-slate-100 dark:bg-slate-900/50">
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <Layers className="w-8 h-8 text-white drop-shadow-md" />
-                </div>
-              </div>
+              <TiltCard>
+                <div className="glass-card overflow-hidden flex flex-col h-full group">
+                  {/* Image */}
+                  <div className="relative overflow-hidden aspect-video bg-raised">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                      loading="lazy"
+                    />
+                    {/* Gradient overlay */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient} opacity-0 group-hover:opacity-15 transition-opacity duration-500`} />
 
-              <div className="p-6 flex flex-col flex-1">
-                {/* Tech Badges */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tech.map((t, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/40 theme-transition"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                    {/* Status badge */}
+                    <div className="absolute top-3 right-3">
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border ${p.statusColor} backdrop-blur-md`} style={{ fontFamily: 'Manrope,sans-serif' }}>
+                        <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                        {p.status}
+                      </span>
+                    </div>
+                  </div>
 
-                <h3 className="text-xl font-bold text-app-fg font-display mb-2">{project.name}</h3>
-                <p className="text-sm text-app-muted leading-relaxed flex-1">{project.desc}</p>
+                  {/* Content */}
+                  <div className="flex flex-col flex-1 p-5">
+                    {/* Tech badges */}
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {p.tech.map((t) => (
+                        <span key={t} className="skill-tag py-0.5 px-2 text-[10px]">{t}</span>
+                      ))}
+                    </div>
 
-                {/* Buttons */}
-                <div className="mt-5 flex items-center gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-app-card border border-app-border hover:bg-slate-100 dark:hover:bg-slate-800/60 text-app-fg transition-colors"
-                  >
-                    <Github className="w-3.5 h-3.5 mr-1.5" />
-                    GitHub
-                  </a>
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-app-fg text-app-bg hover:opacity-90 transition-all shadow-sm"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
-                    Live Demo
-                  </a>
+                    <h3 className="font-display font-bold text-lg text-content mb-2">{p.name}</h3>
+                    <p className="text-sm text-muted leading-relaxed flex-1">{p.desc}</p>
+
+                    {/* Buttons */}
+                    <div className="flex gap-3 mt-5 pt-4 border-t border-wire">
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold bg-surface border border-wire text-content hover:border-blue/30 hover:text-blue transition-all"
+                        style={{ fontFamily: 'Manrope,sans-serif' }}
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        GitHub
+                      </a>
+                      <a
+                        href={p.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue to-purple text-white hover:opacity-90 transition-all shadow-sm"
+                        style={{ fontFamily: 'Manrope,sans-serif' }}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Live Demo
+                      </a>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

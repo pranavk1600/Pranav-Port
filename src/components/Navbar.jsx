@@ -3,189 +3,166 @@ import { useTheme } from '../context/ThemeContext';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Achievements', href: '#achievements' },
-  { name: 'Education', href: '#education' },
-  { name: 'Contact', href: '#contact' },
+const NAV_ITEMS = [
+  { name: 'Home',         id: 'home' },
+  { name: 'About',        id: 'about' },
+  { name: 'Experience',   id: 'experience' },
+  { name: 'Skills',       id: 'skills' },
+  { name: 'Projects',     id: 'projects' },
+  { name: 'Achievements', id: 'achievements' },
+  { name: 'Education',    id: 'education' },
+  { name: 'Contact',      id: 'contact' },
 ];
+
+const scrollTo = (id) => {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+};
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [active, setActive]     = useState('home');
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen]         = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '-50% 0px -50% 0px',
-      threshold: 0,
-    };
-
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-    
-    navItems.forEach((item) => {
-      const el = document.getElementById(item.href.replace('#', ''));
-      if (el) observer.observe(el);
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    NAV_ITEMS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
     });
-
-    return () => observer.disconnect();
+    return () => obs.disconnect();
   }, []);
-
-  const handleClick = (e, href) => {
-    e.preventDefault();
-    setIsOpen(false);
-    const targetId = href.replace('#', '');
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      window.scrollTo({
-        top: targetElement.offsetTop - 80,
-        behavior: 'smooth',
-      });
-    }
-  };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 theme-transition transition-all duration-300 ${
-        scrolled 
-          ? 'py-3.5 glass-nav shadow-sm dark:shadow-md' 
-          : 'py-5 bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Logo */}
-        <a 
-          href="#home" 
-          onClick={(e) => handleClick(e, '#home')}
-          className="flex items-center space-x-2 text-xl font-bold tracking-tight text-app-fg"
-        >
-          <span className="bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text text-transparent font-display font-extrabold text-2xl">
-            PK
-          </span>
-          <span className="hidden sm:inline font-display text-app-fg">
-            .Dev
-          </span>
-        </a>
+    <>
+      {/* Thin top accent bar */}
+      <div className="fixed top-0 left-0 right-0 h-px z-50 bg-gradient-to-r from-blue/0 via-blue to-purple/0" />
 
-        {/* Desktop Nav Items */}
-        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.href.replace('#', '');
-            return (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleClick(e, item.href)}
-                className={`relative px-3.5 py-2 text-sm font-medium transition-colors duration-300 rounded-lg theme-transition ${
-                  isActive
-                    ? 'text-brand-blue dark:text-brand-cyan'
-                    : 'text-app-muted hover:text-app-fg'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-slate-100/90 dark:bg-slate-800/60 rounded-lg -z-10"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                {item.name}
-              </a>
-            );
-          })}
-        </nav>
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          scrolled ? 'py-3 glass-nav shadow-sm' : 'py-5 bg-transparent'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
 
-        {/* Actions (Theme Toggle & Mobile Menu) */}
-        <div className="flex items-center space-x-4">
-          {/* Animated Sun / Moon Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg text-app-muted hover:text-app-fg hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors duration-300 focus:outline-none"
-            aria-label="Toggle Theme"
+          {/* Logo */}
+          <motion.a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); scrollTo('home'); }}
+            className="flex items-center gap-2.5 group"
+            whileHover={{ scale: 1.03 }}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={theme}
-                initial={{ rotate: -90, scale: 0.7, opacity: 0 }}
-                animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                exit={{ rotate: 90, scale: 0.7, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="flex items-center justify-center"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="w-5 h-5 text-yellow-400 fill-yellow-400/20" />
-                ) : (
-                  <Moon className="w-5 h-5 text-slate-700 fill-slate-500/10" />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </button>
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue to-purple flex items-center justify-center text-white font-bold text-sm shadow-md">
+              PK
+            </div>
+            <span className="font-display font-bold text-lg text-content hidden sm:block">
+              Pranav<span className="gradient-text-static">.</span>
+            </span>
+          </motion.a>
 
-          {/* Hamburger Menu Toggle */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg text-app-muted hover:text-app-fg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none"
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Desktop Nav — floating pill */}
+          <nav className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-glass border border-wire backdrop-blur-xl shadow-sm">
+            {NAV_ITEMS.map(({ name, id }) => {
+              const isActive = active === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className={`relative px-3.5 py-1.5 rounded-xl text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'text-blue dark:text-blue'
+                      : 'text-muted hover:text-content'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-xl bg-blue/8 dark:bg-blue/12"
+                      transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative z-10">{name}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right controls */}
+          <div className="flex items-center gap-2">
+            {/* Theme toggle */}
+            <motion.button
+              onClick={toggleTheme}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:text-content bg-glass border border-wire backdrop-blur-md transition-colors"
+              aria-label="Toggle theme"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={theme}
+                  initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {theme === 'dark'
+                    ? <Sun className="w-4 h-4 text-amber-400" />
+                    : <Moon className="w-4 h-4 text-slate-600" />
+                  }
+                </motion.div>
+              </AnimatePresence>
+            </motion.button>
+
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setOpen(!open)}
+              className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:text-content bg-glass border border-wire backdrop-blur-md"
+              aria-label="Toggle menu"
+            >
+              {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-app-border bg-app-bg/95 backdrop-blur-lg"
-          >
-            <div className="px-4 pt-2 pb-6 space-y-1">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.href.replace('#', '');
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={(e) => handleClick(e, item.href)}
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                      isActive
-                        ? 'bg-slate-100 dark:bg-slate-800/60 text-brand-blue dark:text-brand-cyan'
-                        : 'text-app-muted hover:bg-slate-50 dark:hover:bg-slate-900/40 hover:text-app-fg'
+        {/* Mobile drawer */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden mt-2 mx-4 rounded-2xl bg-glass border border-wire backdrop-blur-2xl overflow-hidden shadow-lg"
+            >
+              <div className="p-3 grid grid-cols-2 gap-1.5">
+                {NAV_ITEMS.map(({ name, id }) => (
+                  <button
+                    key={id}
+                    onClick={() => { scrollTo(id); setOpen(false); }}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-medium text-left transition-colors ${
+                      active === id
+                        ? 'bg-blue/10 text-blue'
+                        : 'text-muted hover:bg-surface hover:text-content'
                     }`}
                   >
-                    {item.name}
-                  </a>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }

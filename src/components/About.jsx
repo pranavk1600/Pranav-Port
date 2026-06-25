@@ -1,114 +1,121 @@
 import React from 'react';
-import { User, Briefcase, GraduationCap, Code2, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { GraduationCap, Briefcase, Code2, MapPin, Zap } from 'lucide-react';
+import SectionHeader from './common/SectionHeader';
+
+const STATS = [
+  { value: '6+',  label: 'Months Experience', color: 'text-blue'  },
+  { value: '3+',  label: 'Key Projects',       color: 'text-purple'},
+  { value: '10+', label: 'Technologies',        color: 'text-cyan'  },
+];
+
+const HIGHLIGHTS = [
+  { icon: GraduationCap, title: 'MCA Student',        desc: 'Pursuing postgraduate studies in Computer Applications',  bg: 'bg-blue-500/10 dark:bg-blue-500/10',   icon_c: 'text-blue' },
+  { icon: Briefcase,     title: 'ERP Intern',          desc: '6 months at Velopce Tech — production-ready ERP systems', bg: 'bg-purple-500/10 dark:bg-purple-500/10', icon_c: 'text-purple'},
+  { icon: Code2,         title: 'MERN Stack',          desc: 'Specialised in React, Node, Express, MongoDB & PostgreSQL',bg: 'bg-cyan-500/10 dark:bg-cyan-500/10',    icon_c: 'text-cyan'  },
+  { icon: Zap,           title: 'Fast Learner',        desc: 'Currently expanding into Flutter, React Native & AI',     bg: 'bg-amber-500/10 dark:bg-amber-500/10',  icon_c: 'text-amber-500'},
+];
+
+const fadeUp = (delay = 0) => ({
+  hidden:  { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay, ease: [0.16,1,0.3,1] } },
+});
 
 export default function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 25 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
-  };
-
   return (
-    <section id="about" className="py-24 bg-app-bg theme-transition">
+    <section id="about" className="py-28 bg-canvas relative overflow-hidden">
+      {/* background glow */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] glow-purple opacity-20 dark:opacity-30 pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
-        >
-          {/* Left — Biography */}
-          <div className="lg:col-span-7 space-y-6">
-            <motion.div variants={itemVariants} className="space-y-2">
-              <span className="text-sm font-semibold tracking-wider uppercase text-brand-blue dark:text-brand-cyan">
-                Who I Am
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-app-fg font-display">
-                About Me
-              </h2>
-            </motion.div>
+        <SectionHeader
+          label="Who I Am"
+          title="About Me"
+          subtitle="Passionate about building scalable web applications that solve real problems and deliver exceptional user experiences."
+        />
 
-            <motion.p variants={itemVariants} className="text-base sm:text-lg text-app-muted leading-relaxed">
-              I am an MCA student and Software Developer passionate about building modern web applications using the MERN Stack. I completed a 6-month internship at Velopce Tech, where I worked on ERP development, REST APIs, debugging, database management, and real-world software solutions.
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          {/* Left — bio + highlights */}
+          <motion.div
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            className="space-y-6"
+          >
+            <motion.p variants={fadeUp(0)} className="text-content-2 leading-relaxed text-base sm:text-lg">
+              I am an MCA student and Software Developer passionate about building modern web applications using the MERN Stack. I completed a <strong className="text-content font-semibold">6-month internship at Velopce Tech</strong>, working on ERP development, REST APIs, debugging, database management, and real-world software solutions.
             </motion.p>
 
-            <motion.p variants={itemVariants} className="text-base sm:text-lg text-app-muted leading-relaxed">
-              I enjoy solving complex problems, learning new technologies, and creating scalable applications that deliver exceptional user experiences.
+            <motion.p variants={fadeUp(0.05)} className="text-muted leading-relaxed">
+              I enjoy solving complex problems, continuously learning new technologies, and creating production-grade applications. My focus is on writing clean, maintainable code that scales.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="flex items-start space-x-3 p-4 rounded-xl bg-app-card border border-app-border theme-transition">
-                <div className="p-2 rounded-lg bg-blue-50 dark:bg-brand-blue/10 text-brand-blue dark:text-brand-cyan shrink-0">
-                  <GraduationCap className="w-5 h-5" />
+            <motion.div variants={fadeUp(0.1)} className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {HIGHLIGHTS.map(({ icon: Icon, title, desc, bg, icon_c }) => (
+                <div key={title} className="glass-card p-4 flex gap-3 items-start rounded-xl">
+                  <div className={`p-2 rounded-lg ${bg} shrink-0`}>
+                    <Icon className={`w-4 h-4 ${icon_c}`} />
+                  </div>
+                  <div>
+                    <h4 className="font-display font-semibold text-sm text-content">{title}</h4>
+                    <p className="text-xs text-muted mt-0.5 leading-relaxed">{desc}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-app-fg text-sm">MCA Student</h4>
-                  <p className="text-xs text-app-muted mt-0.5">Pursuing higher computer applications studies</p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-3 p-4 rounded-xl bg-app-card border border-app-border theme-transition">
-                <div className="p-2 rounded-lg bg-purple-50 dark:bg-brand-purple/10 text-brand-purple shrink-0">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-app-fg text-sm">Internship Graduate</h4>
-                  <p className="text-xs text-app-muted mt-0.5">6 months of real-world ERP development</p>
-                </div>
-              </div>
+              ))}
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Right — Stats Card */}
-          <motion.div variants={itemVariants} className="lg:col-span-5 relative">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-blue to-brand-purple opacity-20 dark:opacity-30 blur-lg" />
-            <div className="relative glass-card rounded-2xl p-6 sm:p-8 space-y-6 bg-app-card">
-              <div className="flex items-center space-x-4 border-b border-app-border pb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-blue to-brand-purple flex items-center justify-center text-white font-bold text-xl shadow-md shrink-0">
+          {/* Right — profile card */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.16,1,0.3,1] }}
+            className="space-y-6"
+          >
+            {/* Profile card */}
+            <div className="glass-card p-6 space-y-5">
+              <div className="flex items-center gap-4">
+                {/* Avatar placeholder */}
+                <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-blue to-purple flex items-center justify-center text-white font-display font-bold text-2xl shadow-lg shrink-0">
                   PK
+                  <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-canvas" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-app-fg font-display text-lg">Pranav Kondhalkar</h3>
-                  <p className="text-xs text-app-muted">Full-Stack / MERN Developer</p>
+                  <h3 className="font-display font-bold text-lg text-content">Pranav Kondhalkar</h3>
+                  <p className="text-xs text-muted" style={{ fontFamily: 'Manrope,sans-serif' }}>Software Developer · MERN Stack</p>
+                  <div className="flex items-center gap-1 mt-1 text-xs text-muted">
+                    <MapPin className="w-3 h-3" />
+                    <span>Pune, Maharashtra, India</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-3 text-sm">
+              <div className="grid grid-cols-1 gap-2 text-sm border-t border-wire pt-4">
                 {[
-                  { icon: MapPin, label: 'Location', value: 'Pune, MH, India', color: 'text-brand-blue' },
-                  { icon: GraduationCap, label: 'Degree', value: 'MCA', color: 'text-brand-purple' },
-                  { icon: Code2, label: 'Stack Preference', value: 'MERN / PostgreSQL', color: 'text-brand-pink' },
-                  { icon: Briefcase, label: 'Internship', value: 'Velopce Tech (6 Mo)', color: 'text-emerald-500' },
-                ].map(({ icon: Icon, label, value, color }, i) => (
-                  <div key={i} className="flex justify-between items-center py-2 border-b border-app-border last:border-b-0">
-                    <span className="text-app-muted flex items-center">
-                      <Icon className={`w-4 h-4 mr-2 ${color}`} />
-                      {label}
-                    </span>
-                    <span className="font-semibold text-app-card-fg">{value}</span>
+                  { label: 'Degree',     value: 'MCA — ZIBACAR, Pune' },
+                  { label: 'Stack',      value: 'MERN + PostgreSQL + Prisma' },
+                  { label: 'Internship', value: 'Velopce Tech (6 Months)' },
+                  { label: 'Status',     value: '✅ Open to opportunities' },
+                ].map(({ label, value }) => (
+                  <div key={label} className="flex justify-between items-center py-2 border-b border-wire last:border-b-0">
+                    <span className="text-subtle" style={{ fontFamily: 'Manrope,sans-serif' }}>{label}</span>
+                    <span className="font-semibold text-content-2 text-right">{value}</span>
                   </div>
                 ))}
               </div>
+            </div>
 
-              <div className="pt-2 grid grid-cols-2 gap-4 text-center">
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-app-border theme-transition">
-                  <h4 className="text-2xl font-extrabold text-brand-blue dark:text-brand-cyan font-display">6+</h4>
-                  <p className="text-xs text-app-muted mt-1">Months Intern Exp</p>
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-3">
+              {STATS.map(({ value, label, color }) => (
+                <div key={label} className="glass-card p-4 text-center rounded-xl">
+                  <div className={`font-display font-extrabold text-2xl ${color}`}>{value}</div>
+                  <div className="text-xs text-muted mt-1" style={{ fontFamily: 'Manrope,sans-serif' }}>{label}</div>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-app-border theme-transition">
-                  <h4 className="text-2xl font-extrabold text-brand-purple font-display">3+</h4>
-                  <p className="text-xs text-app-muted mt-1">Key Projects</p>
-                </div>
-              </div>
+              ))}
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

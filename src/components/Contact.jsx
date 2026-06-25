@@ -1,224 +1,190 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Github, Linkedin } from './common/BrandIcons';
-import { motion, AnimatePresence } from 'framer-motion';
+import SectionHeader from './common/SectionHeader';
 
-const contactInfo = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'pranav.kondhalkar@outlook.com',
-    iconBg: 'bg-blue-50 dark:bg-brand-blue/10 text-brand-blue',
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    value: 'Available upon request',
-    iconBg: 'bg-purple-50 dark:bg-brand-purple/10 text-brand-purple',
-  },
-  {
-    icon: MapPin,
-    label: 'Location',
-    value: 'Pune, Maharashtra, India',
-    iconBg: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-500',
-  },
+const CONTACT_ITEMS = [
+  { icon: Mail,   label: 'Email',    value: 'pranav.kondhalkar@outlook.com', iconBg: 'bg-blue/10 text-blue' },
+  { icon: Phone,  label: 'Phone',    value: 'Available upon request',         iconBg: 'bg-purple/10 text-purple' },
+  { icon: MapPin, label: 'Location', value: 'Pune, Maharashtra, India',        iconBg: 'bg-emerald-500/10 text-emerald-500' },
 ];
 
-const inputBase =
-  'w-full px-4 py-2.5 rounded-xl border bg-slate-50/80 dark:bg-slate-900/30 text-app-fg text-sm outline-none transition-all placeholder-slate-400 dark:placeholder-slate-500 theme-transition';
-const inputNormal = 'border-slate-200 dark:border-slate-800 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/30';
-const inputError = 'border-rose-400 focus:ring-1 focus:ring-rose-400/30';
+const SOCIALS = [
+  { icon: Github,   label: 'GitHub',   href: 'https://github.com/Pranav-Kondhalkar' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/pranav-kondhalkar' },
+];
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
 
   const validate = () => {
     const e = {};
-    if (!formData.name.trim()) e.name = 'Name is required';
-    if (!formData.email.trim()) {
-      e.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      e.email = 'Email is invalid';
-    }
-    if (!formData.subject.trim()) e.subject = 'Subject is required';
-    if (!formData.message.trim()) {
-      e.message = 'Message is required';
-    } else if (formData.message.trim().length < 10) {
-      e.message = 'Message must be at least 10 characters';
-    }
+    if (!form.name.trim())    e.name = 'Name is required';
+    if (!form.email.trim())   e.email = 'Email is required';
+    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = 'Enter a valid email';
+    if (!form.subject.trim()) e.subject = 'Subject is required';
+    if (!form.message.trim()) e.message = 'Message is required';
+    else if (form.message.trim().length < 10)  e.message = 'At least 10 characters';
     setErrors(e);
-    return Object.keys(e).length === 0;
+    return !Object.keys(e).length;
   };
 
-  const handleChange = (e) => {
+  const onChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+    setForm(p => ({ ...p, [name]: value }));
+    if (errors[name]) setErrors(p => ({ ...p, [name]: '' }));
   };
 
-  const handleSubmit = (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
-    setStatus('submitting');
+    setStatus('sending');
     setTimeout(() => {
       setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setForm({ name: '', email: '', subject: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
     }, 1500);
   };
 
-  const FieldError = ({ field }) =>
-    errors[field] ? (
-      <span className="flex items-center text-xs text-rose-500 mt-1">
-        <AlertCircle className="w-3.5 h-3.5 mr-1 shrink-0" />
-        {errors[field]}
-      </span>
-    ) : null;
+  const inputClass = (field) =>
+    `premium-input ${errors[field] ? 'error' : ''}`;
 
   return (
-    <section id="contact" className="py-24 bg-app-bg theme-transition">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-sm font-semibold tracking-wider uppercase text-brand-blue dark:text-brand-cyan">Connect</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-app-fg font-display mt-2">Get In Touch</h2>
-          <div className="mt-4 h-1 w-12 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto rounded-full" />
-        </div>
+    <section id="contact" className="py-28 bg-canvas relative overflow-hidden">
+      <div className="absolute right-0 top-1/3 w-[400px] h-[400px] glow-cyan opacity-15 dark:opacity-20 pointer-events-none" />
+      <div className="absolute left-0 bottom-1/4 w-[300px] h-[300px] glow-purple opacity-10 dark:opacity-15 pointer-events-none" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
-          {/* Left — Info */}
-          <div className="lg:col-span-5 space-y-6">
-            <h3 className="text-xl font-bold text-app-fg font-display">Contact Information</h3>
-            <p className="text-sm sm:text-base text-app-muted leading-relaxed">
-              Feel free to reach out for internship opportunities, project collaborations, or just to say hello. I will get back to you soon!
-            </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          label="Connect"
+          title="Get In Touch"
+          subtitle="Open to internship opportunities, project collaborations, and meaningful conversations."
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-6xl mx-auto">
+          {/* Left — info */}
+          <motion.div
+            initial={{ opacity: 0, x: -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65 }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <div className="space-y-2">
+              <h3 className="font-display font-bold text-2xl text-content">Let's build something amazing together.</h3>
+              <p className="text-muted text-sm leading-relaxed">
+                Whether you have a project in mind, an opportunity to share, or just want to say hello — my inbox is always open.
+              </p>
+            </div>
 
             <div className="space-y-3">
-              {contactInfo.map(({ icon: Icon, label, value, iconBg }, i) => (
-                <div key={i} className="flex items-center space-x-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-app-border theme-transition">
-                  <div className={`p-2.5 rounded-lg ${iconBg} shrink-0 theme-transition`}>
+              {CONTACT_ITEMS.map(({ icon: Icon, label, value, iconBg }) => (
+                <div key={label} className="glass-card flex items-center gap-4 p-4 rounded-xl">
+                  <div className={`p-2.5 rounded-xl ${iconBg} shrink-0`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs text-app-muted font-medium">{label}</span>
-                    <span className="text-sm font-semibold text-app-fg">{value}</span>
+                    <span className="block text-xs font-bold uppercase tracking-wide text-muted" style={{ fontFamily: 'Manrope,sans-serif' }}>{label}</span>
+                    <span className="text-sm font-semibold text-content">{value}</span>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="pt-4">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-app-muted mb-3">Social Profiles</h4>
-              <div className="flex items-center space-x-3">
-                <a
-                  href="https://github.com/Pranav-Kondhalkar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-app-fg transition-colors theme-transition"
-                  aria-label="GitHub Profile"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/pranav-kondhalkar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-app-fg transition-colors theme-transition"
-                  aria-label="LinkedIn Profile"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted mb-3" style={{ fontFamily: 'Manrope,sans-serif' }}>Social Profiles</p>
+              <div className="flex gap-3">
+                {SOCIALS.map(({ icon: Icon, label, href }) => (
+                  <motion.a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-11 h-11 rounded-xl flex items-center justify-center bg-glass border border-wire text-muted hover:text-content hover:border-blue/30 transition-colors"
+                  >
+                    <Icon className="w-5 h-5" />
+                  </motion.a>
+                ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right — Form */}
-          <div className="lg:col-span-7">
-            <div className="glass-card rounded-2xl p-6 sm:p-8">
-              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Right — form */}
+          <motion.div
+            initial={{ opacity: 0, x: 25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.1 }}
+            className="lg:col-span-7"
+          >
+            <div className="glass-card p-6 sm:p-8">
+              <form onSubmit={onSubmit} noValidate className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {/* Name */}
                   <div className="space-y-1.5">
-                    <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-app-muted">Your Name</label>
-                    <input
-                      type="text" id="name" name="name"
-                      value={formData.name} onChange={handleChange}
-                      placeholder="John Doe"
-                      className={`${inputBase} ${errors.name ? inputError : inputNormal}`}
-                    />
-                    <FieldError field="name" />
+                    <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-muted" style={{ fontFamily: 'Manrope,sans-serif' }}>Name</label>
+                    <input type="text" id="name" name="name" value={form.name} onChange={onChange} placeholder="John Doe" className={inputClass('name')} />
+                    {errors.name && <p className="flex items-center gap-1 text-xs text-red-500 mt-1"><AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.name}</p>}
                   </div>
+                  {/* Email */}
                   <div className="space-y-1.5">
-                    <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-app-muted">Your Email</label>
-                    <input
-                      type="email" id="email" name="email"
-                      value={formData.email} onChange={handleChange}
-                      placeholder="john@example.com"
-                      className={`${inputBase} ${errors.email ? inputError : inputNormal}`}
-                    />
-                    <FieldError field="email" />
+                    <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-muted" style={{ fontFamily: 'Manrope,sans-serif' }}>Email</label>
+                    <input type="email" id="email" name="email" value={form.email} onChange={onChange} placeholder="john@example.com" className={inputClass('email')} />
+                    {errors.email && <p className="flex items-center gap-1 text-xs text-red-500 mt-1"><AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.email}</p>}
                   </div>
                 </div>
 
+                {/* Subject */}
                 <div className="space-y-1.5">
-                  <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wide text-app-muted">Subject</label>
-                  <input
-                    type="text" id="subject" name="subject"
-                    value={formData.subject} onChange={handleChange}
-                    placeholder="Inquiry / Opportunity / Collaboration"
-                    className={`${inputBase} ${errors.subject ? inputError : inputNormal}`}
-                  />
-                  <FieldError field="subject" />
+                  <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wide text-muted" style={{ fontFamily: 'Manrope,sans-serif' }}>Subject</label>
+                  <input type="text" id="subject" name="subject" value={form.subject} onChange={onChange} placeholder="Opportunity / Collaboration / Inquiry" className={inputClass('subject')} />
+                  {errors.subject && <p className="flex items-center gap-1 text-xs text-red-500 mt-1"><AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.subject}</p>}
                 </div>
 
+                {/* Message */}
                 <div className="space-y-1.5">
-                  <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-app-muted">Message</label>
-                  <textarea
-                    id="message" name="message" rows="5"
-                    value={formData.message} onChange={handleChange}
-                    placeholder="Hello Pranav, I would love to connect with you regarding..."
-                    className={`${inputBase} resize-none ${errors.message ? inputError : inputNormal}`}
-                  />
-                  <FieldError field="message" />
+                  <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-muted" style={{ fontFamily: 'Manrope,sans-serif' }}>Message</label>
+                  <textarea id="message" name="message" rows={5} value={form.message} onChange={onChange} placeholder="Hello Pranav, I'd love to connect about..." className={`${inputClass('message')} resize-none`} />
+                  {errors.message && <p className="flex items-center gap-1 text-xs text-red-500 mt-1"><AlertCircle className="w-3.5 h-3.5 shrink-0" />{errors.message}</p>}
                 </div>
 
+                {/* Success alert */}
                 <AnimatePresence mode="wait">
                   {status === 'success' && (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 text-xs flex items-center space-x-2 theme-transition"
+                      exit={{ opacity: 0, y: -8 }}
+                      className="flex items-center gap-2.5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-sm"
                     >
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      <span>Message received! I will reach out to you soon.</span>
+                      <CheckCircle2 className="w-5 h-5 shrink-0" />
+                      <span className="font-semibold">Message sent! I'll get back to you soon.</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                <button
-                  type="submit"
-                  disabled={status === 'submitting'}
-                  className="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl bg-app-fg text-app-bg hover:opacity-90 font-semibold text-sm transition-all shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {status === 'submitting' ? (
-                    <span className="flex items-center space-x-2">
+                <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed">
+                  {status === 'sending' ? (
+                    <>
                       <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                       </svg>
-                      <span>Sending...</span>
-                    </span>
+                      Sending…
+                    </>
                   ) : (
-                    <span className="flex items-center space-x-2">
-                      <span>Send Message</span>
-                      <Send className="w-4 h-4 ml-1.5" />
-                    </span>
+                    <>Send Message <Send className="w-4 h-4" /></>
                   )}
                 </button>
               </form>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

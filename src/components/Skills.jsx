@@ -1,112 +1,117 @@
 import React from 'react';
-import { Layout, Server, Database, Wrench, GraduationCap } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Layout, Server, Database, Wrench, Rocket } from 'lucide-react';
+import SectionHeader from './common/SectionHeader';
 
-const skillCategories = [
+const CATEGORIES = [
   {
-    title: 'Frontend Development',
+    title: 'Frontend',
     icon: Layout,
-    gradient: 'from-brand-blue to-brand-cyan',
+    gradient: 'from-blue to-cyan',
+    color: 'text-blue',
+    bg: 'bg-blue/10',
     skills: [
-      { name: 'React.js', level: 90 },
-      { name: 'JavaScript (ES6+)', level: 85 },
-      { name: 'HTML5', level: 90 },
-      { name: 'CSS3 / SASS', level: 85 },
-      { name: 'Tailwind CSS', level: 90 },
-      { name: 'Bootstrap', level: 80 },
+      { name: 'React.js',      level: 90 },
+      { name: 'JavaScript',    level: 85 },
+      { name: 'HTML5 / CSS3',  level: 90 },
+      { name: 'Tailwind CSS',  level: 90 },
+      { name: 'Bootstrap',     level: 80 },
     ],
   },
   {
-    title: 'Backend Development',
+    title: 'Backend',
     icon: Server,
-    gradient: 'from-brand-purple to-brand-pink',
+    gradient: 'from-purple to-pink-500',
+    color: 'text-purple',
+    bg: 'bg-purple/10',
     skills: [
-      { name: 'Node.js', level: 80 },
+      { name: 'Node.js',    level: 80 },
       { name: 'Express.js', level: 80 },
-      { name: 'REST APIs', level: 85 },
-      { name: 'JWT Auth', level: 80 },
+      { name: 'REST APIs',  level: 85 },
+      { name: 'JWT Auth',   level: 80 },
     ],
   },
   {
-    title: 'Databases',
+    title: 'Database',
     icon: Database,
-    gradient: 'from-emerald-500 to-teal-500',
+    gradient: 'from-emerald-500 to-teal-400',
+    color: 'text-emerald-500',
+    bg: 'bg-emerald-500/10',
     skills: [
-      { name: 'MongoDB', level: 85 },
+      { name: 'MongoDB',    level: 85 },
       { name: 'PostgreSQL', level: 80 },
-      { name: 'MySQL', level: 80 },
+      { name: 'MySQL',      level: 80 },
       { name: 'Prisma ORM', level: 75 },
     ],
   },
   {
-    title: 'Tools & Platforms',
+    title: 'Tools',
     icon: Wrench,
-    gradient: 'from-amber-500 to-orange-500',
+    gradient: 'from-amber-500 to-orange-400',
+    color: 'text-amber-500',
+    bg: 'bg-amber-500/10',
     skills: [
-      { name: 'Git & GitHub', level: 85 },
-      { name: 'Postman', level: 85 },
-      { name: 'VS Code', level: 90 },
+      { name: 'Git & GitHub',    level: 85 },
+      { name: 'Postman',         level: 85 },
+      { name: 'VS Code',         level: 90 },
       { name: 'Vercel / Render', level: 80 },
     ],
   },
 ];
 
-const learningSkills = [
-  { name: 'Flutter', desc: 'Cross-platform Mobile Development' },
-  { name: 'React Native', desc: 'Native iOS & Android Apps' },
-  { name: 'AI Integrations', desc: 'Connecting LLMs & API-based AI systems' },
+const LEARNING = [
+  { name: 'Flutter',         desc: 'Cross-platform Mobile',    color: '#54C5F8' },
+  { name: 'React Native',    desc: 'Native Mobile Apps',       color: '#61DAFB' },
+  { name: 'AI Integrations', desc: 'LLMs & AI-powered Apps',   color: '#10b981' },
 ];
 
 export default function Skills() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-  };
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
-  };
-
   return (
-    <section id="skills" className="py-24 bg-app-bg theme-transition">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-sm font-semibold tracking-wider uppercase text-brand-blue dark:text-brand-cyan">Capabilities</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-app-fg font-display mt-2">Skills & Expertise</h2>
-          <div className="mt-4 h-1 w-12 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto rounded-full" />
-        </div>
+    <section id="skills" className="py-28 bg-canvas relative overflow-hidden">
+      <div className="absolute right-10 bottom-20 w-[350px] h-[350px] glow-cyan opacity-20 dark:opacity-25 pointer-events-none" />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-        >
-          {skillCategories.map((cat, idx) => {
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          label="Capabilities"
+          title="Skills & Expertise"
+          subtitle="A curated stack built through real-world projects and production internship experience."
+        />
+
+        {/* Category cards grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          {CATEGORIES.map((cat, ci) => {
             const Icon = cat.icon;
             return (
-              <motion.div key={idx} variants={cardVariants} className="glass-card rounded-2xl p-6 sm:p-8">
-                <div className="flex items-center space-x-3.5 border-b border-app-border pb-4 mb-6">
-                  <div className={`p-2.5 rounded-xl bg-gradient-to-tr ${cat.gradient} text-white shadow-md`}>
+              <motion.div
+                key={cat.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: ci * 0.08, ease: [0.16,1,0.3,1] }}
+                className="glass-card p-6 sm:p-7"
+              >
+                {/* Header */}
+                <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-wire">
+                  <div className={`p-2.5 rounded-xl bg-gradient-to-br ${cat.gradient} text-white shadow-md`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-app-fg font-display text-lg">{cat.title}</h3>
+                  <h3 className="font-display font-bold text-lg text-content">{cat.title}</h3>
                 </div>
 
+                {/* Skill bars */}
                 <div className="space-y-5">
-                  {cat.skills.map((skill, sIdx) => (
-                    <div key={sIdx} className="space-y-2">
-                      <div className="flex justify-between text-sm font-medium">
-                        <span className="text-app-card-fg">{skill.name}</span>
-                        <span className="text-app-muted">{skill.level}%</span>
+                  {cat.skills.map((sk) => (
+                    <div key={sk.name} className="space-y-1.5">
+                      <div className="flex justify-between text-sm">
+                        <span className="font-semibold text-content-2">{sk.name}</span>
+                        <span className="text-muted font-medium" style={{ fontFamily: 'Manrope,sans-serif' }}>{sk.level}%</span>
                       </div>
-                      <div className="h-2 w-full bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-raised overflow-hidden">
                         <motion.div
                           initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
+                          whileInView={{ width: `${sk.level}%` }}
                           viewport={{ once: true }}
-                          transition={{ duration: 1, ease: 'easeOut', delay: 0.1 }}
+                          transition={{ duration: 1.1, ease: [0.16,1,0.3,1], delay: 0.2 }}
                           className={`h-full rounded-full bg-gradient-to-r ${cat.gradient}`}
                         />
                       </div>
@@ -116,44 +121,51 @@ export default function Skills() {
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Currently Learning */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-12 max-w-4xl mx-auto glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden"
+          transition={{ duration: 0.65 }}
+          className="glass-card p-6 sm:p-8"
         >
-          <div className="absolute -top-12 -left-12 w-32 h-32 rounded-full bg-brand-purple/5 blur-2xl" />
-          <div className="absolute -bottom-12 -right-12 w-32 h-32 rounded-full bg-brand-cyan/5 blur-2xl" />
-
-          <div className="flex items-center space-x-3.5 border-b border-app-border pb-4 mb-6">
-            <div className="p-2.5 rounded-xl bg-gradient-to-tr from-brand-blue to-brand-purple text-white shadow-md">
-              <GraduationCap className="w-5 h-5" />
+          <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-wire">
+            <div className="p-2.5 rounded-xl bg-gradient-to-br from-blue to-purple text-white shadow-md">
+              <Rocket className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-app-fg font-display text-lg">Currently Learning & Up-skilling</h3>
-              <p className="text-xs text-app-muted mt-0.5">Exploring new technological horizons</p>
+              <h3 className="font-display font-bold text-lg text-content">Currently Learning</h3>
+              <p className="text-xs text-muted mt-0.5" style={{ fontFamily: 'Manrope,sans-serif' }}>Expanding into new technology frontiers</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {learningSkills.map((skill, lIdx) => (
-              <div
-                key={lIdx}
-                className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-app-border theme-transition hover:border-brand-blue/30"
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {LEARNING.map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                whileHover={{ y: -3, scale: 1.02 }}
+                className="p-5 rounded-xl border border-wire bg-surface hover:border-blue/25 transition-all cursor-default"
               >
-                <div className="flex items-center space-x-2 mb-2">
-                  <span className="w-2 h-2 bg-brand-blue dark:bg-brand-cyan rounded-full animate-pulse" />
-                  <h4 className="font-bold text-app-fg text-sm">{skill.name}</h4>
+                <div className="flex items-center gap-2 mb-2">
+                  <motion.span
+                    animate={{ scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
+                    className="w-2 h-2 rounded-full"
+                    style={{ background: item.color }}
+                  />
+                  <h4 className="font-display font-bold text-sm text-content">{item.name}</h4>
                 </div>
-                <p className="text-xs text-app-muted leading-relaxed">{skill.desc}</p>
-                <span className="inline-block mt-4 text-[10px] font-semibold text-brand-blue dark:text-brand-cyan uppercase tracking-wider">
-                  In Progress
+                <p className="text-xs text-muted leading-relaxed">{item.desc}</p>
+                <span className="inline-block mt-3 text-[10px] font-bold uppercase tracking-widest text-blue" style={{ fontFamily: 'Manrope,sans-serif' }}>
+                  In Progress →
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>

@@ -3,30 +3,44 @@ import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import MouseSpotlight from './components/common/MouseSpotlight';
 
-const Experience = lazy(() => import('./components/Experience'));
-const Skills = lazy(() => import('./components/Skills'));
-const Projects = lazy(() => import('./components/Projects'));
+const Experience   = lazy(() => import('./components/Experience'));
+const Skills       = lazy(() => import('./components/Skills'));
+const Projects     = lazy(() => import('./components/Projects'));
 const Achievements = lazy(() => import('./components/Achievements'));
-const Education = lazy(() => import('./components/Education'));
-const Contact = lazy(() => import('./components/Contact'));
-const Footer = lazy(() => import('./components/Footer'));
+const Education    = lazy(() => import('./components/Education'));
+const Contact      = lazy(() => import('./components/Contact'));
+const Footer       = lazy(() => import('./components/Footer'));
 
-const LazyFallback = () => (
-  <div className="py-24 flex items-center justify-center bg-app-bg">
-    <div className="w-8 h-8 border-4 border-brand-blue border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+function SectionLoader() {
+  return (
+    <div className="py-28 flex items-center justify-center bg-canvas">
+      <div className="flex gap-1.5">
+        {[0, 0.15, 0.3].map((delay) => (
+          <span
+            key={delay}
+            className="w-2 h-2 rounded-full bg-blue animate-bounce"
+            style={{ animationDelay: `${delay}s` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-app-bg text-app-fg theme-transition antialiased">
+      {/* Global mouse spotlight — sits above background, below content */}
+      <MouseSpotlight />
+
+      <div className="min-h-screen bg-canvas text-content antialiased relative z-10">
         <Navbar />
         <main>
           <Hero />
           <About />
-          <Suspense fallback={<LazyFallback />}>
+          <Suspense fallback={<SectionLoader />}>
             <Experience />
             <Skills />
             <Projects />
