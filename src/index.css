@@ -2,14 +2,44 @@
 
 @import "tailwindcss";
 
+:root {
+  --background: #fafbfe; /* Pure crisp white with tiny blue tint */
+  --foreground: #090d16; /* Deep dark slate */
+  --card: rgba(255, 255, 255, 0.65);
+  --card-foreground: #1e293b;
+  --primary: #3b82f6; /* Modern electric blue */
+  --secondary: #6366f1; /* Soft indigo */
+  --border: rgba(9, 13, 22, 0.06); /* Soft slate divider */
+  --muted: #64748b; /* Slate-500 */
+  --accent: #a855f7; /* Purple */
+}
+
+.dark {
+  --background: #090d16; /* Premium deep space */
+  --foreground: #f8fafc; /* Crisp white */
+  --card: rgba(15, 23, 42, 0.45);
+  --card-foreground: #e2e8f0;
+  --primary: #06b6d4; /* Neon cyan */
+  --secondary: #3b82f6; /* Electric blue */
+  --border: rgba(255, 255, 255, 0.05);
+  --muted: #94a3b8; /* Slate-400 */
+  --accent: #a855f7; /* Purple */
+}
+
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
   
-  --color-brand-cyan: #06b6d4;
-  --color-brand-purple: #a855f7;
-  --color-brand-pink: #ec4899;
-  --color-brand-blue: #3b82f6;
+  /* Expose theme CSS variables to Tailwind utility classes */
+  --color-app-bg: var(--background);
+  --color-app-fg: var(--foreground);
+  --color-app-card: var(--card);
+  --color-app-card-fg: var(--card-foreground);
+  --color-app-primary: var(--primary);
+  --color-app-secondary: var(--secondary);
+  --color-app-border: var(--border);
+  --color-app-muted: var(--muted);
+  --color-app-accent: var(--accent);
   
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -26,87 +56,68 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
-}
-.dark ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--border);
   border-radius: 4px;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-}
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--muted);
 }
 
 /* Glassmorphism custom components */
 .glass {
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.dark .glass {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
 }
 
 .glass-nav {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(250, 251, 254, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .dark .glass-nav {
-  background: rgba(9, 13, 22, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(9, 13, 22, 0.8);
+  border-bottom: 1px solid var(--border);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01), 0 1px 3px rgba(0, 0, 0, 0.005);
 }
 
 .dark .glass-card {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .glass-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(99, 102, 241, 0.4);
-  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.08), 0 8px 10px -6px rgba(99, 102, 241, 0.08);
+  transform: translateY(-5px);
+  border-color: rgba(59, 130, 246, 0.3); /* sky-500 outline */
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.06); /* Soft premium SaaS blue shadow */
 }
 
 .dark .glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 25px 30px -10px rgba(0, 0, 0, 0.5), 0 10px 15px -5px rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35); /* indigo-500 outline */
+  box-shadow: 0 25px 35px -10px rgba(0, 0, 0, 0.45), 0 10px 15px -5px rgba(99, 102, 241, 0.15);
 }
 
 /* Background grid mesh */
 .bg-grid-mesh {
   background-size: 50px 50px;
   background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 13, 22, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 13, 22, 0.02) 1px, transparent 1px);
+  transition: background-image 0.3s ease;
 }
 
 .dark .bg-grid-mesh {
@@ -131,6 +142,16 @@ html {
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Global transitions for theme updating elements */
+.theme-transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 300ms;
 }
 
 h1, h2, h3, h4, h5, h6 {

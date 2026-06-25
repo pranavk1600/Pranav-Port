@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, Download, MessageSquare } from 'lucide-react';
+import { ArrowRight, ChevronDown, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Hero() {
@@ -21,7 +21,7 @@ export default function Hero() {
       transition: {
         type: 'spring',
         stiffness: 100,
-        damping: 10,
+        damping: 15,
       },
     },
   };
@@ -40,12 +40,12 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#090d16] bg-grid-mesh overflow-hidden pt-20"
+      className="relative min-h-screen flex items-center justify-center bg-app-bg bg-grid-mesh overflow-hidden pt-20 theme-transition"
     >
-      {/* Decorative Orbs */}
-      <div className="absolute top-1/4 left-10 w-72 h-72 rounded-full bg-brand-blue/15 dark:bg-brand-blue/10 blur-3xl animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-10 w-96 h-96 rounded-full bg-brand-purple/15 dark:bg-brand-purple/10 blur-3xl animate-float" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-brand-cyan/10 dark:bg-brand-cyan/5 blur-3xl" />
+      {/* Premium background mesh orbs */}
+      <div className="absolute top-1/6 left-1/12 w-80 h-80 rounded-full bg-brand-blue/8 dark:bg-brand-blue/10 blur-3xl animate-pulse-slow" />
+      <div className="absolute bottom-1/5 right-1/12 w-[450px] h-[450px] rounded-full bg-brand-purple/6 dark:bg-brand-purple/8 blur-3xl animate-float" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-cyan/4 dark:bg-brand-cyan/6 blur-3xl" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
         <motion.div
@@ -54,16 +54,19 @@ export default function Hero() {
           animate="visible"
           className="space-y-6"
         >
-          {/* Tag / Badge */}
-          <motion.div variants={itemVariants} className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glass border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium text-brand-blue dark:text-brand-cyan">
-            <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping" />
-            <span>Open to Opportunities</span>
+          {/* Status Badge */}
+          <motion.div 
+            variants={itemVariants} 
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-app-card border border-app-border text-xs sm:text-sm font-medium text-brand-blue dark:text-brand-cyan shadow-sm"
+          >
+            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+            <span className="text-app-fg/80 dark:text-brand-cyan">Available for Opportunities</span>
           </motion.div>
 
-          {/* Heading */}
+          {/* Title */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight font-display text-slate-900 dark:text-white"
+            className="text-4xl sm:text-6xl md:text-7.5xl font-extrabold tracking-tight font-display text-app-fg leading-[1.1]"
           >
             Hi, I'm{' '}
             <span className="bg-gradient-to-r from-brand-blue via-brand-purple to-brand-pink bg-clip-text text-transparent">
@@ -74,7 +77,7 @@ export default function Hero() {
           {/* Subtitle */}
           <motion.h2
             variants={itemVariants}
-            className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-800 dark:text-slate-200 max-w-3xl mx-auto"
+            className="text-xl sm:text-2xl md:text-3xl font-bold text-app-fg/90 max-w-3xl mx-auto font-display tracking-tight"
           >
             Software Developer | MERN Stack Developer
           </motion.h2>
@@ -82,7 +85,7 @@ export default function Hero() {
           {/* Tagline */}
           <motion.p
             variants={itemVariants}
-            className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg text-app-muted max-w-2xl mx-auto leading-relaxed"
           >
             Building scalable and modern web applications with clean code and great user experiences.
           </motion.p>
@@ -90,12 +93,12 @@ export default function Hero() {
           {/* Location */}
           <motion.p
             variants={itemVariants}
-            className="text-sm font-medium text-slate-500 dark:text-slate-400"
+            className="text-sm font-medium text-app-muted/90 flex items-center justify-center gap-1.5"
           >
-            📍 Pune, Maharashtra, India
+            <span>📍</span> Pune, Maharashtra, India
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* Action Buttons */}
           <motion.div
             variants={itemVariants}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
@@ -103,7 +106,7 @@ export default function Hero() {
             <a
               href="#projects"
               onClick={(e) => handleScrollTo(e, 'projects')}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 font-medium transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-app-fg text-app-bg hover:opacity-90 font-medium transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
               <span>View Projects</span>
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -112,7 +115,7 @@ export default function Hero() {
             <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, 'contact')}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-250 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-200 font-medium transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-app-card border border-app-border hover:bg-slate-100/50 dark:hover:bg-slate-800/40 text-app-fg font-medium transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
             >
               <span>Get in Touch</span>
               <MessageSquare className="w-4 h-4 ml-2" />
@@ -121,22 +124,22 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Bouncing Scroll Down Indicator */}
+      {/* Bouncing Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        transition={{ delay: 1.2, duration: 0.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center cursor-pointer"
         onClick={(e) => handleScrollTo(e, 'about')}
       >
-        <span className="text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 font-medium">
+        <span className="text-[10px] uppercase tracking-widest text-app-muted/80 mb-1.5 font-bold">
           Scroll Down
         </span>
         <motion.div
-          animate={{ y: [0, 6, 0] }}
+          animate={{ y: [0, 5, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
         >
-          <ChevronDown className="w-5 h-5 text-slate-400 dark:text-slate-500" />
+          <ChevronDown className="w-4 h-4 text-app-muted" />
         </motion.div>
       </motion.div>
     </section>

@@ -32,7 +32,7 @@ export default function Navbar() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '-50% 0px -50% 0px', // triggers when section is in the middle of the viewport
+      rootMargin: '-50% 0px -50% 0px',
       threshold: 0,
     };
 
@@ -61,7 +61,7 @@ export default function Navbar() {
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
       window.scrollTo({
-        top: targetElement.offsetTop - 80, // Offset for navbar height
+        top: targetElement.offsetTop - 80,
         behavior: 'smooth',
       });
     }
@@ -69,10 +69,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 theme-transition transition-all duration-300 ${
         scrolled 
-          ? 'py-4 glass-nav shadow-lg' 
-          : 'py-6 bg-transparent border-b border-transparent'
+          ? 'py-3.5 glass-nav shadow-sm dark:shadow-md' 
+          : 'py-5 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -80,12 +80,12 @@ export default function Navbar() {
         <a 
           href="#home" 
           onClick={(e) => handleClick(e, '#home')}
-          className="flex items-center space-x-2 text-xl font-bold tracking-tight text-slate-900 dark:text-white"
+          className="flex items-center space-x-2 text-xl font-bold tracking-tight text-app-fg"
         >
           <span className="bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text text-transparent font-display font-extrabold text-2xl">
             PK
           </span>
-          <span className="hidden sm:inline font-display text-slate-800 dark:text-slate-200">
+          <span className="hidden sm:inline font-display text-app-fg">
             .Dev
           </span>
         </a>
@@ -99,16 +99,16 @@ export default function Navbar() {
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleClick(e, item.href)}
-                className={`relative px-3 py-2 text-sm font-medium transition-colors duration-200 rounded-lg ${
+                className={`relative px-3.5 py-2 text-sm font-medium transition-colors duration-300 rounded-lg theme-transition ${
                   isActive
                     ? 'text-brand-blue dark:text-brand-cyan'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    : 'text-app-muted hover:text-app-fg'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-slate-100 dark:bg-slate-800/60 rounded-lg -z-10"
+                    className="absolute inset-0 bg-slate-100/90 dark:bg-slate-800/60 rounded-lg -z-10"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -120,18 +120,34 @@ export default function Navbar() {
 
         {/* Actions (Theme Toggle & Mobile Menu) */}
         <div className="flex items-center space-x-4">
+          {/* Animated Sun / Moon Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200"
+            className="p-2 rounded-lg text-app-muted hover:text-app-fg hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors duration-300 focus:outline-none"
             aria-label="Toggle Theme"
           >
-            {theme === 'dark' ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={theme}
+                initial={{ rotate: -90, scale: 0.7, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.7, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex items-center justify-center"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="w-5 h-5 text-yellow-400 fill-yellow-400/20" />
+                ) : (
+                  <Moon className="w-5 h-5 text-slate-700 fill-slate-500/10" />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </button>
 
           {/* Hamburger Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="md:hidden p-2 rounded-lg text-app-muted hover:text-app-fg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none"
             aria-label="Toggle Menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -146,7 +162,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-slate-200 dark:border-slate-800/50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg"
+            className="md:hidden border-t border-app-border bg-app-bg/95 backdrop-blur-lg"
           >
             <div className="px-4 pt-2 pb-6 space-y-1">
               {navItems.map((item) => {
@@ -158,8 +174,8 @@ export default function Navbar() {
                     onClick={(e) => handleClick(e, item.href)}
                     className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
                       isActive
-                        ? 'bg-slate-100 dark:bg-slate-800 text-brand-blue dark:text-brand-cyan'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/60'
+                        ? 'bg-slate-100 dark:bg-slate-800/60 text-brand-blue dark:text-brand-cyan'
+                        : 'text-app-muted hover:bg-slate-50 dark:hover:bg-slate-900/40 hover:text-app-fg'
                     }`}
                   >
                     {item.name}
